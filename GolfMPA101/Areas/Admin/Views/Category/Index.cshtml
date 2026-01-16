@@ -1,0 +1,35 @@
+﻿@model List<Category>
+<div class="container">
+    <button>
+        <a>Create</a>
+    </button>
+    <div class="row">
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">Id</th>
+                    <th scope="col">Name</th>
+                  
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (Category item in Model)
+                {
+
+                    <tr>
+                        <th scope="row">@item.Id</th>
+                        <td>@item.Name</td>
+                   
+                        <td>
+                            <a>Delete</a>
+                            <a>Update</a>
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+    </div>
+</div>
+

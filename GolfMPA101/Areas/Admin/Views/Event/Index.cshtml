@@ -1,0 +1,42 @@
+﻿@model List<Event>
+<div class="container">
+    <button>
+        <a asp-action="Create" asp-controller="Event">Create</a>
+    </button>
+    <div class="row">
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">Id</th>
+                    <th scope="col">Image</th>
+                    <th scope="col">Title</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Category Name</th>
+                    <th scope="col">Created Time:</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (Event item in Model)
+                {
+
+                    <tr>
+                        <th scope="row">@item.Id</th>
+                        <td><img src="~/images/@item.ImageUrl" /></td>
+                        <td>@item.Title</td>
+                        <td>@item.Description</td>
+                        <td>@item.Category.Name</td>
+                        <td>@item.CreatedAt</td>
+                        <td>
+                            <a>Delete</a>
+                            <a>Update</a>
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
